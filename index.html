@@ -94,6 +94,14 @@
             line-height: 1.4;
         }
 
+        .photo-credit {
+            margin: 40px auto 0;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        .photo-credit a { color: inherit; text-underline-offset: 3px; }
+
         /* ================= 列表页：文章列表 ================= */
         .page-header {
             display: flex;
@@ -251,6 +259,7 @@
             <div class="people-grid" id="people-grid">
                 <!-- JS 动态渲染人物卡片 -->
             </div>
+            <p class="photo-credit">芒格头像 / Photo: <a href="https://commons.wikimedia.org/wiki/File:Charlie_Munger_2_(cropped).jpg" target="_blank" rel="noopener noreferrer">Nick Webb</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · 裁切及圆形展示 / cropped, circular display</p>
         </div>
 
         <!-- 视图 2：文章列表 -->
@@ -371,7 +380,7 @@
                 name: { en: 'Charlie Munger', zh: '查理·芒格' },
                 country: 'USA',
                 lifespan: '1924.01 - 2023.11',
-                avatar: '',
+                avatar: 'assets/charlie-munger.jpg',
                 articles: [
                     {
                         id: 'munger-1',
@@ -379,6 +388,61 @@
                         content: {
                             en: `<p>I never wanted to be a lawyer. I wanted to be rich. ...</p>`,
                             zh: `<p>我从不想当律师。我想变富。...</p>`
+                        }
+                    },
+                    {
+                        "id": "munger-letter-1997",
+                        "title": {
+                            "en": "1997 Wesco Shareholder Letter · Intrinsic Value and Candor",
+                            "zh": "1997 年 Wesco 致股东信 · 内在价值与估值坦诚"
+                        },
+                        "content": {
+                            "en": "<p class=\"reading-note\">Editorial reading guide · not the complete letter or a full translation.</p><h2>A transparent valuation</h2><p>Munger separates liquidation value from the benefit of deferred taxes when estimating Wesco’s intrinsic value. He explains his assumptions rather than treating reported book value as a complete answer.</p><h2>Price versus value</h2><p>He compares that estimate with Wesco’s market price and concludes that the shares were trading above his assessment of intrinsic value. This is a useful example of candid communication with owners.</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm1997.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Read the official full letter ↗</a></p>",
+                            "zh": "<p class=\"reading-note\">编辑导读 · 非信件全文或完整译文。</p><h2>把估值过程摊开</h2><p>芒格以清算价值和递延税款带来的利益估算 Wesco 的内在价值，并解释自己的假设。账面价值只是分析的起点，不能直接替代对经济价值的判断。</p><h2>坦诚比较价格与价值</h2><p>他将估算结果与公司股价对照，明确指出当时股价高于自己估计的内在价值。这封信适合观察管理者如何向股东坦诚说明估值。</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm1997.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">阅读官方英文全文 ↗</a></p>"
+                        }
+                    },
+                    {
+                        "id": "munger-letter-2000",
+                        "title": {
+                            "en": "2000 Wesco Shareholder Letter · Selling and Tax Costs",
+                            "zh": "2000 年 Wesco 致股东信 · 卖出与税收成本"
+                        },
+                        "content": {
+                            "en": "<p class=\"reading-note\">Editorial reading guide · not the complete letter or a full translation.</p><h2>The Freddie Mac sale</h2><p>The letter records the sale of Wesco’s Freddie Mac shares. It distinguishes the large realized gain reported in earnings from the much smaller effect on shareholders’ equity.</p><h2>The cost of realizing gains</h2><p>Selling appreciated securities also reduces the financing benefit from deferred taxes. Reading these explanations together helps connect investment decisions with accounting results and economic value.</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2000.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Read the official full letter ↗</a></p>",
+                            "zh": "<p class=\"reading-note\">编辑导读 · 非信件全文或完整译文。</p><h2>房地美持仓的出售</h2><p>这封信记录了 Wesco 出售房地美股票，并说明：计入利润的巨额已实现收益，与股东权益的变化并不是同一回事。</p><h2>兑现收益也有成本</h2><p>出售升值证券，会减少递延税款带来的资金使用利益。把两段结合起来阅读，有助于区分投资决策、会计利润与经济价值。</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2000.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">阅读官方英文全文 ↗</a></p>"
+                        }
+                    },
+                    {
+                        "id": "munger-letter-2003",
+                        "title": {
+                            "en": "2003 Wesco Shareholder Letter · Patience and Inaction",
+                            "zh": "2003 年 Wesco 致股东信 · 耐心与不行动"
+                        },
+                        "content": {
+                            "en": "<p class=\"reading-note\">Editorial reading guide · not the complete letter or a full translation.</p><h2>Waiting for attractive opportunities</h2><p>Munger discusses the absence of appealing stock purchases and draws on Berkshire’s explanation of investment restraint. Holding back can be a deliberate decision when expected returns are inadequate.</p><h2>Revisiting an acquisition</h2><p>The CORT discussion acknowledges that the outlook for its industry had been misjudged at purchase. The letter pairs discipline about new investments with an honest review of earlier decisions.</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2003.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Read the official full letter ↗</a></p>",
+                            "zh": "<p class=\"reading-note\">编辑导读 · 非信件全文或完整译文。</p><h2>等待值得出手的机会</h2><p>芒格谈到缺少有吸引力的新股票投资，并引用伯克希尔对投资克制的说明。当预期回报不足时，暂不行动也可以是一项主动决策。</p><h2>回看过去的判断</h2><p>讨论 CORT 时，他承认收购时对行业近期前景判断不佳。对新机会保持耐心，与对旧决策进行坦诚复盘，在信中形成了呼应。</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2003.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">阅读官方英文全文 ↗</a></p>"
+                        }
+                    },
+                    {
+                        "id": "munger-letter-2008",
+                        "title": {
+                            "en": "2008 Wesco Shareholder Letter · Concentration and Liquidity",
+                            "zh": "2008 年 Wesco 致股东信 · 集中投资与流动性"
+                        },
+                        "content": {
+                            "en": "<p class=\"reading-note\">Editorial reading guide · not the complete letter or a full translation.</p><h2>Owning businesses through volatility</h2><p>The letter describes investing meaningful amounts in sound businesses with capable, honest management. It connects a concentrated portfolio with greater price swings and explains the importance of ample liquidity.</p><h2>Acknowledging poor timing</h2><p>Against the financial crisis, Munger admits that recent purchases were badly timed. The discussion makes the tension between long-term conviction and short-term financial resilience concrete.</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2008.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Read the official full letter ↗</a></p>",
+                            "zh": "<p class=\"reading-note\">编辑导读 · 非信件全文或完整译文。</p><h2>在波动中持有企业</h2><p>信中讨论了对经济特征良好、管理者能干诚实的企业投入较大资金。集中持仓意味着更明显的价格波动，而充足流动性则提供缓冲。</p><h2>承认买入时机不佳</h2><p>面对金融危机，芒格坦承近期投资的时机很差。这封信适合结合阅读长期持有的信念与短期财务承受能力之间的关系。</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2008.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">阅读官方英文全文 ↗</a></p>"
+                        }
+                    },
+                    {
+                        "id": "munger-letter-2009",
+                        "title": {
+                            "en": "2009 Wesco Shareholder Letter · Reducing Risk and Reviewing Operations",
+                            "zh": "2009 年 Wesco 致股东信 · 风险收缩与经营复盘"
+                        },
+                        "content": {
+                            "en": "<p class=\"reading-note\">Editorial reading guide · not the complete letter or a full translation.</p><h2>Withdrawing from an unattractive risk</h2><p>The Kansas Bankers discussion records the rapid reduction of deposit-guarantee exposure after losses. It shows how reassessing a business can lead to a substantial reduction in its scale.</p><h2>Looking beyond a cyclical rebound</h2><p>Munger reviews recession damage at CORT and Precision Steel. He distinguishes difficult economic conditions from longer-lasting business pressures, rather than assuming that recovery would solve every problem.</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2009.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Read the official full letter ↗</a></p>",
+                            "zh": "<p class=\"reading-note\">编辑导读 · 非信件全文或完整译文。</p><h2>退出不再合适的风险</h2><p>Kansas Bankers 一节记录了损失发生后迅速收缩存款担保风险敞口的过程。重新评估一项业务，可以意味着主动接受规模明显缩小。</p><h2>不把所有问题都归于周期</h2><p>芒格复盘衰退对 CORT 和 Precision Steel 的冲击，也指出部分经营压力具有长期性，不能期待经济反弹自然解决一切。</p><p class=\"source-link\"><a href=\"https://berkshirehathaway.com/wesco/cm2009.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">阅读官方英文全文 ↗</a></p>"
                         }
                     }
                 ]

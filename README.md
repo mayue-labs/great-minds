@@ -8,7 +8,7 @@ GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 
 ## 项目概况
 
-原生 HTML、CSS 和 JavaScript，无需构建，无外部运行依赖；桌面端固定 900px 内容宽度，viewport 为 1024。保留提供的原稿布局与原有文章，新增五封巴菲特信件的双语导读及官方全文链接。
+原生 HTML、CSS 和 JavaScript，无需构建，无外部运行依赖；桌面端固定 900px 内容宽度，viewport 为 1024。保留提供的原稿布局与原有文章，新增巴菲特与芒格各五封信件的双语导读及官方全文链接。
 
 ## 文件说明
 
@@ -16,6 +16,7 @@ GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 | --- | --- |
 | index.html | 网页入口、样式、人物和文章数据、交互逻辑 |
 | assets/warren-buffett.jpg | 用户提供的巴菲特头像，1200 × 1600 JPEG |
+| assets/charlie-munger.jpg | 芒格头像 A，1200 × 1200 JPEG，Nick Webb / CC BY 2.0 |
 | CHANGELOG.md | 改动记录 |
 
 ## 使用方式
@@ -31,7 +32,7 @@ GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 | 页面背景 | #f7f9fa |
 | 人物头像 | 120 × 120px，圆形，object-fit: cover |
 | 巴菲特生卒显示 | 1930.08 - 2026.12.01 |
-| 人物及文章 | 巴菲特 6 篇（原有节选 1 篇、信件导读 5 篇）、芒格 1 篇 |
+| 人物及文章 | 巴菲特 6 篇（原有节选 1 篇、信件导读 5 篇）、芒格 6 篇（原有文章 1 篇、信件导读 5 篇） |
 
 ## 页面与维护
 
@@ -40,7 +41,7 @@ GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 - `renderHome`、`renderList`、`renderArticle` 负责显示；`goToPerson`、`goToArticle` 负责导航。
 - 新增文章需同时维护中英文内容、唯一 ID 和来源；改动后更新本说明及 CHANGELOG，并检查导航和语言切换。
 - 头像以独立文件跟踪，保持相对路径可用；本仓库不含内嵌 Base64 大图。
-- 芒格文章仍为原稿占位节选；本轮不扩写。
+- 芒格原有《人类误判心理学》占位节选完整保留；新增 1997、2000、2003、2008、2009 年 Wesco 致股东信独立双语导读及官方全文链接，按年报所属年份命名。
 - 已收录 1987、1996、2013、2023 年致股东信及 2025-11-10 致股东信的原创中英文导读，每条提供官方英文全文链接。
 - 2025 年信件条目与原有《最后的几点感想》独立展示，不合并。
 - 导读不冒充全文或完整译文；1987、1996、2013、2023 均按年报所属年份命名。
@@ -54,3 +55,9 @@ GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 - 2026-12-02：首次同步网页，更新巴菲特头像与去世日期。
 
 - 2026-12-02：经用户确认，新增全部五封候选信件的独立导读，保留原有节选。
+
+- 2026-12-02：加入芒格头像 A 和五封 Wesco 信件导读，保留所有原有文章。
+
+## 芒格头像来源与许可
+
+[Charlie Munger 2 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Charlie_Munger_2_(cropped).jpg)，摄影 Nick Webb，2010-05-05，通过 Wikimedia Commons 获取，采用 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 许可。使用的是来源页面已裁切版本，本仓库保留图片文件原样，并通过 CSS 显示为圆形。首页提供署名、来源、许可与裁切说明。
