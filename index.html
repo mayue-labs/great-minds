@@ -5,250 +5,68 @@
     <meta name="viewport" content="width=1024">
     <title>Reading App</title>
     <style>
-        /* ================= 基础样式 ================= */
+        :root { color-scheme: dark; --reading-font: "PingFang SC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif; }
         body {
-            margin: 0;
-            padding: 0;
-            background-color: #f7f9fa;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
+            margin: 0; padding: 0; background-color: #262628; color: #dedee3;
+            font-family: var(--reading-font);
+            display: flex; justify-content: center; min-height: 100vh;
         }
-
-        #app {
-            width: 900px; /* 桌面端固定宽度 */
-            padding: 40px 20px 100px 20px;
-            position: relative;
-        }
-
-        /* ================= 页面视图控制 ================= */
-        .view {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-        .view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ================= 首页：人物列表 ================= */
-        .people-grid {
-            display: flex;
-            gap: 80px;
-            justify-content: center;
-            margin-top: 80px;
-        }
-
-        .person-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .person-card:hover {
-            transform: translateY(-5px);
-        }
-
+        #app { width: 80vw; padding: 8.5vh 0 7.5vh; position: relative; box-sizing: border-box; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .people-grid { display: flex; gap: 80px; justify-content: center; margin-top: 80px; }
+        .person-card { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; transition: transform .2s; }
+        .person-card:hover { transform: translateY(-5px); }
         .avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background-color: #e0e6ed;
-            border: 3px solid #fff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 40px;
-            color: #a0aab5;
-            margin-bottom: 15px;
-            overflow: hidden;
-            font-weight: 300;
+            width: 120px; height: 120px; border-radius: 50%; background: #1C1C1D;
+            border: 3px solid #454548; box-shadow: 0 4px 12px #0003;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 40px; color: #a8a8b0; margin-bottom: 15px; overflow: hidden; font-weight: 300;
         }
-        
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* 新增：人物信息文字样式 */
-        .person-name {
-            font-size: 20px;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 6px;
-        }
-
-        .person-info {
-            font-size: 14px;
-            color: #7f8c8d;
-            line-height: 1.4;
-        }
-
-        .photo-credit {
-            margin: 40px auto 0;
-            text-align: center;
-            font-size: 12px;
-            color: #7f8c8d;
-        }
-        .photo-credit a { color: inherit; text-underline-offset: 3px; }
-
-        /* ================= 列表页：文章列表 ================= */
-        .page-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 15px;
-        }
-
-        /* 统一的返回按钮样式 */
-        .btn-back {
-            background: #fff;
-            border: 1px solid #ddd;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            color: #555;
-            transition: all 0.2s;
-            margin-right: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            padding: 0;
-        }
-        
-        .btn-back:hover {
-            background: #f0f0f0;
-            color: #000;
-            transform: scale(1.05);
-        }
-
-        .page-title {
-            font-size: 24px;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .article-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .article-item {
-            background: #fff;
-            padding: 25px 30px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 18px;
-        }
-
-        .article-item:hover {
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            background: #fafbfc;
-            color: #007bff;
-        }
-
-        /* ================= 文章阅读页 ================= */
-        .article-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .person-name { font-size: 20px; font-weight: 600; color: #f0f0f3; margin-bottom: 6px; }
+        .person-info { font-size: 14px; color: #aaaab2; line-height: 1.4; }
+        .page-header { margin-bottom: 30px; border-bottom: 1px solid #414144; padding-bottom: 20px; }
+        .page-title { font-size: 24px; margin: 0; font-weight: 600; color: #f0f0f3; }
+        .article-list { list-style: none; padding: 0; margin: 0; }
+        .article-item { background: #1C1C1D; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 8px #0001; font-size: 18px; }
+        .article-item a { display: block; padding: 25px 30px; color: inherit; text-decoration: none; border-radius: inherit; transition: background .2s; }
+        .article-item a:hover { background: #222224; color: #fff; }
         .article-body {
-            background: #fff;
-            padding: 60px 80px;
-            border-radius: 8px;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            line-height: 1.9;
-            font-size: 18px;
-            font-family: "Times New Roman", "Georgia", "SimSun", serif;
+            background: #1C1C1D; padding: 48px 5vw 64px; border-radius: 16px; box-shadow: 0 2px 20px #0001;
+            height: 84vh; overflow-y: auto; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #454548 transparent;
+            line-height: 1.9; font-size: 18px; font-family: var(--reading-font);
         }
-
-        .article-body h1 {
-            font-size: 28px;
-            text-align: center;
-            margin-bottom: 40px;
-            font-family: -apple-system, sans-serif;
+        .article-body > h1, .article-body > h2, .article-body > p { max-width: 760px; margin-left: auto; margin-right: auto; }
+        .article-body h1 { font-size: 28px; text-align: center; margin-bottom: 40px; color: #f0f0f3; font-family: var(--reading-font); }
+        .article-body h2 { font-size: 21px; margin: 32px auto 12px; color: #f0f0f3; font-family: var(--reading-font); }
+        .article-body p { margin-bottom: 1.2em; text-align: left; }
+        .article-body .reading-note { font-size: 14px; color: #aaaab2; text-align: left; font-family: var(--reading-font); }
+        .article-body i { font-style: italic; }
+        .source-link { padding-top: 24px; border-top: 1px solid #414144; font-family: var(--reading-font); }
+        .article-body a { color: #a7c7fa; text-underline-offset: 4px; }
+        a:focus-visible { outline: 2px solid #a7c7fa; outline-offset: 4px; }
+        .article-body.is-paginated { position: relative; top: 10px; overflow: hidden; padding-bottom: 80px; }
+        #view-article { position: relative; transform: translateY(15px); }
+        .reader-heading { position: absolute; top: calc(-8.5vh + 18px); left: 14px; right: 14px; }
+        .reader-title { margin: 0; font-size: 21px; line-height: 1.6; font-weight: 400; text-align: center; color: #aaaab2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .page-viewport { width: 100%; height: 100%; min-height: 0; max-width: 760px; margin: 0 auto; position: relative; overflow: hidden; }
+        .page-content { display: flow-root; }
+        .page-content > :first-child { margin-top: 0; }
+        .page-measure { position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; pointer-events: none; }
+        .page-controls {
+            position: absolute; bottom: 22px; left: 5vw; right: 5vw; max-width: 760px;
+            margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+            font: 13px/1.5 var(--reading-font); color: #aaaab2;
         }
-
-        .article-body p {
-            margin-bottom: 1.2em;
-            text-align: justify;
+        .page-controls button {
+            background: transparent; border: 1px solid #424245; border-radius: 18px;
+            padding: 6px 14px; color: #c8c8ce; font: inherit; cursor: pointer;
         }
-        
-        .article-body i {
-            font-style: italic;
-        }
-
-        .article-body h2 {
-            font-size: 21px;
-            margin: 32px 0 12px;
-            font-family: -apple-system, sans-serif;
-        }
-
-        .article-body .reading-note {
-            font-size: 14px;
-            color: #7f8c8d;
-            text-align: center;
-            font-family: -apple-system, sans-serif;
-        }
-
-        .source-link {
-            padding-top: 24px;
-            border-top: 1px solid #eee;
-            font-family: -apple-system, sans-serif;
-        }
-
-        .source-link a { color: #1769aa; text-underline-offset: 4px; }
-        .source-link a:focus-visible { outline: 2px solid #1769aa; outline-offset: 4px; }
-
-        /* ================= 右下角悬浮切换按钮 ================= */
-        #fab-lang {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 80px;
-            height: 44px;
-            border-radius: 22px;
-            background-color: #2c3e50;
-            color: #fff;
-            border: none;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: all 0.2s;
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            letter-spacing: 0.5px;
-        }
-        
-        #fab-lang:hover {
-            background-color: #1a252f;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-
+        .page-controls button:hover:not(:disabled) { color: #fff; border-color: #7c7c84; }
+        .page-controls button:disabled { opacity: .28; cursor: default; }
+        .page-controls button:focus-visible { outline: 2px solid #a7c7fa; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .person-card, .article-item a { transition: none; } }
     </style>
 </head>
 <body>
@@ -259,13 +77,11 @@
             <div class="people-grid" id="people-grid">
                 <!-- JS 动态渲染人物卡片 -->
             </div>
-            <p class="photo-credit">芒格头像 / Photo: <a href="https://commons.wikimedia.org/wiki/File:Charlie_Munger_2_(cropped).jpg" target="_blank" rel="noopener noreferrer">Nick Webb</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · 裁切及圆形展示 / cropped, circular display</p>
         </div>
 
         <!-- 视图 2：文章列表 -->
         <div id="view-list" class="view">
             <div class="page-header">
-                <button class="btn-back" id="btn-back-home">←</button>
                 <h2 class="page-title" id="list-person-name"></h2>
             </div>
             <ul class="article-list" id="article-list">
@@ -275,17 +91,13 @@
 
         <!-- 视图 3：文章内容 -->
         <div id="view-article" class="view">
-            <div class="article-header">
-                <button class="btn-back" id="btn-back-list">←</button>
-            </div>
+            <header class="reader-heading"><h1 class="reader-title" id="reader-title"></h1></header>
             <div class="article-body" id="article-content">
                 <!-- JS 动态渲染文章 HTML -->
             </div>
         </div>
-    </div>
 
-    <!-- 右下角语言切换 -->
-    <button id="fab-lang">English</button>
+    </div>
 
     <script>
         // ================= 数据源 =================
@@ -449,12 +261,7 @@
             }
         ];
 
-        // ================= 状态管理 =================
-        let currentLang = 'zh';
-        let currentPersonId = null;
-        let currentArticleId = null;
-
-        // ================= DOM 元素 =================
+        // 每个人物及文章使用独立的 URL 片段，交由浏览器维护原生历史记录。
         const views = {
             home: document.getElementById('view-home'),
             list: document.getElementById('view-list'),
@@ -464,113 +271,243 @@
         const listPersonName = document.getElementById('list-person-name');
         const articleList = document.getElementById('article-list');
         const articleContent = document.getElementById('article-content');
-        const fabLang = document.getElementById('fab-lang');
 
-        // ================= 视图切换函数 =================
         function switchView(viewName) {
-            Object.values(views).forEach(v => v.classList.remove('active'));
+            Object.values(views).forEach(view => view.classList.remove('active'));
             views[viewName].classList.add('active');
             window.scrollTo(0, 0);
         }
 
-        // ================= 渲染函数 =================
-        
-        // 渲染首页人物
         function renderHome() {
             peopleGrid.innerHTML = '';
             db.forEach(person => {
-                const card = document.createElement('div');
+                const card = document.createElement('a');
                 card.className = 'person-card';
-                card.onclick = () => goToPerson(person.id);
-                
-                let avatarHTML = '';
-                if (person.avatar) {
-                    avatarHTML = `<img src="${person.avatar}" alt="${person.name.en}">`;
-                } else {
-                    avatarHTML = person.name.en.charAt(0); 
-                }
-
-                // 渲染新增的国家和时间信息
+                card.href = `#/person/${person.id}`;
+                const avatar = person.avatar
+                    ? `<img src="${person.avatar}" alt="${person.name.zh}">`
+                    : person.name.zh.charAt(0);
                 card.innerHTML = `
-                    <div class="avatar">${avatarHTML}</div>
-                    <div class="person-name">${person.name[currentLang]}</div>
-                    <div class="person-info">${person.country}</div>
+                    <div class="avatar">${avatar}</div>
+                    <div class="person-name">${person.name.zh}</div>
+                    <div class="person-info">${person.country === 'USA' ? '美国' : person.country}</div>
                     <div class="person-info">${person.lifespan}</div>
                 `;
                 peopleGrid.appendChild(card);
             });
         }
 
-        // 渲染文章列表
-        function renderList() {
-            const person = db.find(p => p.id === currentPersonId);
-            if (!person) return;
-
-            listPersonName.textContent = person.name[currentLang];
+        function renderList(person) {
+            listPersonName.textContent = person.name.zh;
             articleList.innerHTML = '';
-            
             person.articles.forEach(article => {
                 const li = document.createElement('li');
                 li.className = 'article-item';
-                li.textContent = article.title[currentLang];
-                li.onclick = () => goToArticle(article.id);
+                const link = document.createElement('a');
+                link.href = `#/person/${person.id}/article/${article.id}`;
+                link.textContent = article.title.zh;
+                li.appendChild(link);
                 articleList.appendChild(li);
             });
         }
 
-        // 渲染文章内容
-        function renderArticle() {
-            const person = db.find(p => p.id === currentPersonId);
-            const article = person.articles.find(a => a.id === currentArticleId);
-            if (!article) return;
+        // 所有文章使用分页阅读，标题固定在面板左上角。
+        let pagedReader = null;
+        const readingPositions = new Map();
 
+        function closePagedReader() {
+            if (!pagedReader) return;
+            pagedReader.observer.disconnect();
+            cancelAnimationFrame(pagedReader.frame);
+            pagedReader = null;
+            articleContent.classList.remove('is-paginated');
+        }
+
+        function mountPagedReader(person, article) {
+            articleContent.classList.add('is-paginated');
             articleContent.innerHTML = `
-                <h1>${article.title[currentLang]}</h1>
-                ${article.content[currentLang]}
-            `;
-        }
+                <div class="page-viewport"><div class="page-content"></div></div>
+                <nav class="page-controls" aria-label="文章翻页">
+                    <button type="button" class="page-prev" aria-label="上一页">上一页</button>
+                    <span class="page-number" aria-live="polite"></span>
+                    <button type="button" class="page-next" aria-label="下一页">下一页</button>
+                </nav>`;
+            const readerTitle = `${person.name.zh} · ${article.title.zh}`;
+            document.getElementById('reader-title').textContent = readerTitle;
+            document.getElementById('reader-title').title = readerTitle;
+            const original = document.createElement('div');
+            original.innerHTML = article.content.zh;
+            const state = {
+                id: article.id, original, pages: [], offsets: [], index: 0, signature: '', frame: 0,
+                viewport: articleContent.querySelector('.page-viewport'),
+                content: articleContent.querySelector('.page-content'),
+                previous: articleContent.querySelector('.page-prev'),
+                next: articleContent.querySelector('.page-next'),
+                number: articleContent.querySelector('.page-number')
+            };
+            pagedReader = state;
 
-        // ================= 导航逻辑 =================
-        function goToPerson(personId) {
-            currentPersonId = personId;
-            renderList();
-            switchView('list');
-        }
-
-        function goToArticle(articleId) {
-            currentArticleId = articleId;
-            renderArticle();
-            switchView('article');
-        }
-
-        document.getElementById('btn-back-home').onclick = () => {
-            renderHome();
-            switchView('home');
-        };
-        document.getElementById('btn-back-list').onclick = () => {
-            renderList(); 
-            switchView('list');
-        };
-
-        // ================= 语言切换逻辑 =================
-        fabLang.onclick = () => {
-            currentLang = currentLang === 'en' ? 'zh' : 'en';
-            document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-            // 更新按钮文字：英文环境显示“中”，中文环境显示“English”
-            fabLang.textContent = currentLang === 'en' ? '中' : 'English';
-            
-            if (views.home.classList.contains('active')) {
-                renderHome();
-            } else if (views.list.classList.contains('active')) {
-                renderList();
-            } else if (views.article.classList.contains('active')) {
-                renderArticle();
+            function showPage(index) {
+                if (pagedReader !== state || !state.pages.length) return;
+                state.index = Math.max(0, Math.min(index, state.pages.length - 1));
+                state.content.innerHTML = state.pages[state.index];
+                state.previous.disabled = state.index === 0;
+                state.next.disabled = state.index === state.pages.length - 1;
+                state.number.textContent = `第 ${state.index + 1} / ${state.pages.length} 页`;
+                readingPositions.set(state.id, state.offsets[state.index]);
             }
-        };
+            state.turn = direction => showPage(state.index + direction);
+            state.previous.onclick = () => state.turn(-1);
+            state.next.onclick = () => state.turn(1);
 
-        // ================= 初始化 =================
-        renderHome();
+            function paginate() {
+                if (pagedReader !== state) return;
+                const width = state.viewport.clientWidth;
+                const height = state.viewport.clientHeight;
+                const signature = `${width}:${height}`;
+                if (!width || height < 100 || signature === state.signature) return;
+                state.signature = signature;
+                const position = readingPositions.get(state.id) || 0;
+                const measure = document.createElement('div');
+                measure.className = 'page-content page-measure';
+                state.viewport.appendChild(measure);
+                const pages = [], offsets = [];
+                let offset = 0;
+                const fits = () => measure.getBoundingClientRect().height <= height - 1;
+                function finish() {
+                    if (!measure.children.length) return;
+                    offsets.push(offset);
+                    pages.push(measure.innerHTML);
+                    offset += measure.textContent.length;
+                    measure.innerHTML = '';
+                }
+                // 标题与其后的首段作为一组，优先整组换页。
+                const groups = [];
+                for (const node of original.children) {
+                    if (/^H[12]$/.test(node.tagName)) groups.push([node]);
+                    else if (groups.length && /^H[12]$/.test(groups.at(-1)[0].tagName) && groups.at(-1).length === 1) groups.at(-1).push(node);
+                    else groups.push([node]);
+                }
+                for (const group of groups) {
+                    const inserted = group.map(node => measure.appendChild(node.cloneNode(true)));
+                    if (fits()) continue;
+                    inserted.forEach(node => node.remove());
+                    if (measure.children.length) finish();
+                    group.forEach(node => measure.appendChild(node.cloneNode(true)));
+                    if (fits()) continue;
+                    // 只有整组高于一页时才拆分长段落；文字逐字保留。
+                    measure.innerHTML = '';
+                    for (const node of group) {
+                        const clone = node.cloneNode(true);
+                        measure.appendChild(clone);
+                        if (fits()) continue;
+                        clone.remove();
+                        if (node.tagName !== 'P' || node.children.length) {
+                            finish();
+                            measure.appendChild(clone);
+                            continue;
+                        }
+                        let remaining = Array.from(node.textContent);
+                        while (remaining.length) {
+                            const part = node.cloneNode(false);
+                            measure.appendChild(part);
+                            let low = 0, high = remaining.length;
+                            while (low < high) {
+                                const middle = Math.ceil((low + high) / 2);
+                                part.textContent = remaining.slice(0, middle).join('');
+                                if (fits()) low = middle;
+                                else high = middle - 1;
+                            }
+                            if (!low) {
+                                part.remove();
+                                // 正常桌面高度至少能容纳一行；避免极小窗口造成死循环。
+                                if (!measure.children.length) {
+                                    part.textContent = remaining.shift();
+                                    measure.appendChild(part);
+                                    finish();
+                                } else finish();
+                                continue;
+                            }
+                            let cut = low;
+                            if (cut < remaining.length) {
+                                for (let i = cut - 1; i >= Math.floor(cut * .65); i--) {
+                                    if (/[。！？；，、]/.test(remaining[i])) { cut = i + 1; break; }
+                                }
+                            }
+                            part.textContent = remaining.slice(0, cut).join('');
+                            remaining = remaining.slice(cut);
+                            if (remaining.length) finish();
+                        }
+                    }
+                }
+                finish();
+                measure.remove();
+                state.pages = pages;
+                state.offsets = offsets;
+                let target = 0;
+                for (let i = 0; i < offsets.length; i++) if (offsets[i] <= position) target = i;
+                showPage(target);
+            }
+            state.observer = new ResizeObserver(() => {
+                cancelAnimationFrame(state.frame);
+                state.frame = requestAnimationFrame(paginate);
+            });
+            state.observer.observe(state.viewport);
+            paginate();
+            document.fonts.ready.then(() => {
+                if (pagedReader !== state) return;
+                state.signature = '';
+                paginate();
+            });
+        }
 
+        articleContent.addEventListener('click', event => {
+            if (!pagedReader || event.target.closest('a, button') || window.getSelection().toString()) return;
+            const box = articleContent.getBoundingClientRect();
+            const edge = parseFloat(getComputedStyle(articleContent).paddingLeft);
+            if (event.clientX < box.left + edge) pagedReader.turn(-1);
+            else if (event.clientX > box.right - edge) pagedReader.turn(1);
+        });
+        document.addEventListener('keydown', event => {
+            if (!pagedReader || !views.article.classList.contains('active') || event.altKey || event.metaKey || event.ctrlKey) return;
+            if (event.target.closest('a, input, textarea, select, [contenteditable="true"]')) return;
+            if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+            if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+                event.preventDefault(); pagedReader.turn(event.shiftKey && event.key === ' ' ? -1 : 1);
+            } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+                event.preventDefault(); pagedReader.turn(-1);
+            }
+        });
+
+        function renderRoute() {
+            closePagedReader();
+            const path = location.hash.slice(1);
+            const route = path.match(/^\/person\/([^/]+)(?:\/article\/([^/]+))?$/);
+            const person = route && db.find(item => item.id === route[1]);
+            const article = person && route[2] && person.articles.find(item => item.id === route[2]);
+            if (person && (!route[2] || article)) {
+                if (article) {
+                    articleContent.innerHTML = `<h1>${article.title.zh}</h1>${article.content.zh}`;
+                    articleContent.scrollTop = 0;
+                    document.title = `${person.name.zh} · ${article.title.zh} · Reading App`;
+                    switchView('article');
+                    mountPagedReader(person, article);
+                } else {
+                    renderList(person);
+                    document.title = `${person.name.zh} · Reading App`;
+                    switchView('list');
+                }
+                return;
+            }
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            renderHome();
+            document.title = 'Reading App';
+            switchView('home');
+        }
+
+        // 不拦截滚轮或触控板事件，保留浏览器的双指前进/后退和页面滚动。
+        window.addEventListener('hashchange', renderRoute);
+        renderRoute();
     </script>
 </body>
 </html>
