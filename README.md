@@ -2,6 +2,10 @@
 
 人物文章阅读网页，支持中英文切换、人物列表和文章阅读。
 
+GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
+
+> 2026-12-02 检查：该地址当前返回 404，尚未验证上线；需在仓库 Settings → Pages 中确认发布配置及部署状态。
+
 ## 项目概况
 
 原生 HTML、CSS 和 JavaScript，无需构建，无外部运行依赖；桌面端固定 900px 内容宽度，viewport 为 1024。保留提供的原稿布局与原有文章，新增五封巴菲特信件的双语导读及官方全文链接。
