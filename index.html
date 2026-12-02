@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024">
+    <title>Reading App</title>
+    <style>
+        /* ================= 基础样式 ================= */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        #app {
+            width: 900px; /* 桌面端固定宽度 */
+            padding: 40px 20px 100px 20px;
+            position: relative;
+        }
+
+        /* ================= 页面视图控制 ================= */
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= 首页：人物列表 ================= */
+        .people-grid {
+            display: flex;
+            gap: 80px;
+            justify-content: center;
+            margin-top: 80px;
+        }
+
+        .person-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #e0e6ed;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: #a0aab5;
+            margin-bottom: 15px;
+            overflow: hidden;
+            font-weight: 300;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 新增：人物信息文字样式 */
+        .person-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        .person-info {
+            font-size: 14px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        /* ================= 列表页：文章列表 ================= */
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        /* 统一的返回按钮样式 */
+        .btn-back {
+            background: #fff;
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #555;
+            transition: all 0.2s;
+            margin-right: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 0;
+        }
+        
+        .btn-back:hover {
+            background: #f0f0f0;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .page-title {
+            font-size: 24px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .article-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .article-item {
+            background: #fff;
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .article-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: #fafbfc;
+            color: #007bff;
+        }
+
+        /* ================= 文章阅读页 ================= */
+        .article-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .article-body {
+            background: #fff;
+            padding: 60px 80px;
+            border-radius: 8px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            line-height: 1.9;
+            font-size: 18px;
+            font-family: "Times New Roman", "Georgia", "SimSun", serif;
+        }
+
+        .article-body h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: -apple-system, sans-serif;
+        }
+
+        .article-body p {
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+        
+        .article-body i {
+            font-style: italic;
+        }
+
+        /* ================= 右下角悬浮切换按钮 ================= */
+        #fab-lang {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 80px;
+            height: 44px;
+            border-radius: 22px;
+            background-color: #2c3e50;
+            color: #fff;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: 0.5px;
+        }
+        
+        #fab-lang:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- 视图 1：人物首页 -->
+        <div id="view-home" class="view active">
+            <div class="people-grid" id="people-grid">
+                <!-- JS 动态渲染人物卡片 -->
+            </div>
+        </div>
+
+        <!-- 视图 2：文章列表 -->
+        <div id="view-list" class="view">
+            <div class="page-header">
+                <button class="btn-back" id="btn-back-home">←</button>
+                <h2 class="page-title" id="list-person-name"></h2>
+            </div>
+            <ul class="article-list" id="article-list">
+                <!-- JS 动态渲染文章列表 -->
+            </ul>
+        </div>
+
+        <!-- 视图 3：文章内容 -->
+        <div id="view-article" class="view">
+            <div class="article-header">
+                <button class="btn-back" id="btn-back-list">←</button>
+            </div>
+            <div class="article-body" id="article-content">
+                <!-- JS 动态渲染文章 HTML -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 右下角语言切换 -->
+    <button id="fab-lang">中</button>
+
+    <script>
+        // ================= 数据源 =================
+        // 新增了 country 和 lifespan 字段
+        const db = [
+            {
+                id: 'buffett',
+                name: { en: 'Warren Buffett', zh: '沃伦·巴菲特' },
+                country: 'USA',
+                lifespan: '1930.08 - 2026.12.01', // 去世日期：伯克希尔 2026-12-01 官方公告（美国当地日期）
+                avatar: 'assets/warren-buffett.jpg', 
+                articles: [
+                    {
+                        id: 'buffett-1',
+                        title: { en: 'A Few Final Thoughts', zh: '最后的几点感想' },
+                        content: {
+                            en: `
+                                <p>One perhaps self-serving observation. I'm happy to say I feel better about the second half of my life than the first. My advice: Don't beat yourself up over past mistakes – learn at least a little from them and move on. It is never too late to improve. Get the right heroes and copy them. You can start with Tom Murphy; he was the best.</p>
+                                <p>Remember Alfred Nobel, later of Nobel Prize fame, who – reportedly – read his <i>own</i> obituary that was mistakenly printed when his brother died and a newspaper got mixed up. He was horrified at what he read and realized he should change his behavior.</p>
+                                <p>Don't count on a newsroom mix-up; Decide what you would like your obituary to say and live the life to deserve it.</p>
+                                <p>Greatness does <i>not</i> come about through accumulating great amounts of money, great amounts of publicity or great power in government. When you help someone in any of thousands of ways, you help the world. Kindness is costless but also priceless. Whether you are religious or not, it's hard to beat The Golden Rule as a guide to behavior.</p>
+                                <p>I write this as one who has been thoughtless countless times and made many mistakes but also became very lucky in learning from some wonderful friends how to behave better (still a long way from perfect, however). Keep in mind that the cleaning lady is as much a human being as the Chairman.</p>
+                            `,
+                            zh: `
+                                <p>或许是一个有些自以为是的观察。我很高兴地说，比起前半生，我对自己的后半生感觉更好。我的建议是：不要因为过去的错误而过度自责——至少从中吸取一点教训，然后继续前行。想要变得更好，永远都不晚。找到真正的榜样并效仿他们。你可以从汤姆·墨菲（Tom Murphy）开始；他是最棒的。</p>
+                                <p>还记得后来因诺贝尔奖而闻名的阿尔弗雷德·诺贝尔（Alfred Nobel）吗？据报道，当年他哥哥去世时，一家报纸搞错了，误印了他的讣告，而他读到了<i>自己的</i>讣告。他被读到的内容吓坏了，并意识到自己应该改变所作所为。</p>
+                                <p>别指望新闻编辑室会搞错（让你提前看到自己的讣告）；想清楚你希望自己的讣告上写些什么，然后去过配得上这段文字的一生。</p>
+                                <p>伟大<i>绝非</i>源于积累巨额的财富、庞大的名气或政府中的极大权力。当你以成千上万种方式中的任何一种去帮助别人时，你就是在帮助这个世界。善良不需要成本，但却是无价的。无论你是否信仰宗教，“黄金法则”（推己及人）都是最好的行为指南。</p>
+                                <p>我写下这些，是因为我曾无数次缺乏思考、犯下许多错误，但我也非常幸运，从一些优秀的朋友那里学到了如何更好地为人处世（不过，我离完美还差得远）。请记住，保洁阿姨和董事长一样，都是有血有肉、值得尊重的人。</p>
+                            `
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'munger',
+                name: { en: 'Charlie Munger', zh: '查理·芒格' },
+                country: 'USA',
+                lifespan: '1924.01 - 2023.11',
+                avatar: '',
+                articles: [
+                    {
+                        id: 'munger-1',
+                        title: { en: 'The Psychology of Human Misjudgment', zh: '人类误判心理学' },
+                        content: {
+                            en: `<p>I never wanted to be a lawyer. I wanted to be rich. ...</p>`,
+                            zh: `<p>我从不想当律师。我想变富。...</p>`
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // ================= 状态管理 =================
+        let currentLang = 'en';
+        let currentPersonId = null;
+        let currentArticleId = null;
+
+        // ================= DOM 元素 =================
+        const views = {
+            home: document.getElementById('view-home'),
+            list: document.getElementById('view-list'),
+            article: document.getElementById('view-article')
+        };
+        const peopleGrid = document.getElementById('people-grid');
+        const listPersonName = document.getElementById('list-person-name');
+        const articleList = document.getElementById('article-list');
+        const articleContent = document.getElementById('article-content');
+        const fabLang = document.getElementById('fab-lang');
+
+        // ================= 视图切换函数 =================
+        function switchView(viewName) {
+            Object.values(views).forEach(v => v.classList.remove('active'));
+            views[viewName].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // ================= 渲染函数 =================
+        
+        // 渲染首页人物
+        function renderHome() {
+            peopleGrid.innerHTML = '';
+            db.forEach(person => {
+                const card = document.createElement('div');
+                card.className = 'person-card';
+                card.onclick = () => goToPerson(person.id);
+                
+                let avatarHTML = '';
+                if (person.avatar) {
+                    avatarHTML = `<img src="${person.avatar}" alt="${person.name.en}">`;
+                } else {
+                    avatarHTML = person.name.en.charAt(0); 
+                }
+
+                // 渲染新增的国家和时间信息
+                card.innerHTML = `
+                    <div class="avatar">${avatarHTML}</div>
+                    <div class="person-name">${person.name[currentLang]}</div>
+                    <div class="person-info">${person.country}</div>
+                    <div class="person-info">${person.lifespan}</div>
+                `;
+                peopleGrid.appendChild(card);
+            });
+        }
+
+        // 渲染文章列表
+        function renderList() {
+            const person = db.find(p => p.id === currentPersonId);
+            if (!person) return;
+
+            listPersonName.textContent = person.name[currentLang];
+            articleList.innerHTML = '';
+            
+            person.articles.forEach(article => {
+                const li = document.createElement('li');
+                li.className = 'article-item';
+                li.textContent = article.title[currentLang];
+                li.onclick = () => goToArticle(article.id);
+                articleList.appendChild(li);
+            });
+        }
+
+        // 渲染文章内容
+        function renderArticle() {
+            const person = db.find(p => p.id === currentPersonId);
+            const article = person.articles.find(a => a.id === currentArticleId);
+            if (!article) return;
+
+            articleContent.innerHTML = `
+                <h1>${article.title[currentLang]}</h1>
+                ${article.content[currentLang]}
+            `;
+        }
+
+        // ================= 导航逻辑 =================
+        function goToPerson(personId) {
+            currentPersonId = personId;
+            renderList();
+            switchView('list');
+        }
+
+        function goToArticle(articleId) {
+            currentArticleId = articleId;
+            renderArticle();
+            switchView('article');
+        }
+
+        document.getElementById('btn-back-home').onclick = () => switchView('home');
+        document.getElementById('btn-back-list').onclick = () => {
+            renderList(); 
+            switchView('list');
+        };
+
+        // ================= 语言切换逻辑 =================
+        fabLang.onclick = () => {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            // 更新按钮文字：英文环境显示“中”，中文环境显示“English”
+            fabLang.textContent = currentLang === 'en' ? '中' : 'English';
+            
+            if (views.home.classList.contains('active')) {
+                renderHome();
+            } else if (views.list.classList.contains('active')) {
+                renderList();
+            } else if (views.article.classList.contains('active')) {
+                renderArticle();
+            }
+        };
+
+        // ================= 初始化 =================
+        renderHome();
+
+    </script>
+</body>
+</html>
