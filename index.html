@@ -479,7 +479,10 @@
             switchView('article');
         }
 
-        document.getElementById('btn-back-home').onclick = () => switchView('home');
+        document.getElementById('btn-back-home').onclick = () => {
+            renderHome();
+            switchView('home');
+        };
         document.getElementById('btn-back-list').onclick = () => {
             renderList(); 
             switchView('list');

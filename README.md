@@ -4,7 +4,7 @@
 
 GitHub Pages：[在线阅读](https://mayue-labs.github.io/great-minds/)
 
-> 2026-12-02 检查：该地址当前返回 404，尚未验证上线；需在仓库 Settings → Pages 中确认发布配置及部署状态。
+> 已启用 GitHub Pages，从 `main` 分支根目录自动发布。2026-12-02 已验证首页与头像返回 HTTP 200，并实测文章阅读、中英文切换和返回操作。
 
 ## 项目概况
 
